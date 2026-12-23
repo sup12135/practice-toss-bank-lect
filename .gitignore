@@ -1,0 +1,16 @@
+# IntelliJ 설정 파일
+.idea/
+*.iml
+
+# Java 컴파일 결과물
+out/
+*.class
+
+# 환경변수 및 개인정보 보호
+.env
+.env.*
+!.env.example
+
+# 운영체제 설정 파일
+.DS_Store
+Thumbs.db
