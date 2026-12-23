@@ -7,43 +7,54 @@ import java.io.FileNotFoundException;
 
 public class ass_updown {
 
-    public static void practice1(){
-        //랜덤 숫자 생성 (1~100)
+    public static void practice1() {
+        //랜덤 숫자 만들기
         Random rand = new Random();
         int answer = rand.nextInt(100)+1;
 
-        //숫자 입력받기
-        Scanner sc = new Scanner(System.in);
+//        //정답 공개
+//        System.out.println(answer);
 
-        //시도 횟수
-        int count = 0;
+        //숫자 세기
+        int count=0;
 
-        //반복
+        //맞출 때까지 반복하기
         while(true) {
-            try{System.out.println("1~100사이의 숫자를 입력하세요");
-            //int guess = sc.nextInt();
-            int guess = Integer.parseInt(sc.nextLine());
+
+            //숫자 입력받기
+            Scanner sc = new Scanner(System.in);
+            System.out.println("숫자를 맞혀보세요! (1 ~ 100)");
+
+
+            //숫자가 아닌 경우 다시 입력
+            if(!sc.hasNextInt()){
+                System.out.println("숫자만 입력하세요");
+
+                sc.next();
+                continue;
+            }
+
+            int guess = sc.nextInt();
+
+            //범위를 넘길 경우 다시 입력
+            if(guess < 1 || guess > 100){
+                System.out.println("범위를 벗어났어요");
+                continue;
+            }
+
             count++;
 
             //힌트주기
-            if(guess>100||guess<0){
-                System.out.println("범위를 벗어남. 다시 입력하세요");
-                continue;
-            } if (guess == answer) {
-                System.out.println("정답");
-                break;
-            } else if (guess>answer){
-                System.out.println("Down");
+            if (guess == answer) {
+                System.out.println("정답입니다! " + count + "번 만에 맞혔어요.");
+                return;
+            } else if (guess > answer) {
+                System.out.println("DOWN");
             } else {
                 System.out.println("UP");
-            } } catch(NumberFormatException e){
-                System.out.println("숫자를 입력하세요");
-
             }
 
-
         }
-        System.out.printf("%d번 시도하셨습니다.",count);
 
 
     }
