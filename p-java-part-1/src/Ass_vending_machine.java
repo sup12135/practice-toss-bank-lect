@@ -17,7 +17,7 @@ public class Ass_vending_machine {
     static final int COKE = 500, CIDER = 500, FANTA = 300, WATER = 200;
 
     //메뉴 선택
-    public static int ChoiceMenu(){
+    public static int choiceMenu(){
         Scanner sc = new Scanner(System.in);
         System.out.println("원하는 메뉴를 선택해주세요");
 
@@ -57,7 +57,7 @@ public class Ass_vending_machine {
             printMenu(totalMoney);
             int result = -1;
 
-            switch (ChoiceMenu()) {
+            switch (choiceMenu()) {
                 case 1:
                     result = calcTotalMoney(totalMoney, COKE);
                     if (result < 0){
